@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Aptitude Test{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3><i class="fas fa-brain"></i> Career Aptitude Test</h3>
+                    <p class="mb-0">Answer all questions to get your personalized career recommendations</p>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="progress mb-4" style="height: 8px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" id="progressBar"></div>
+                        </div>
+
+                        {% for field in form %}
+                            <div class="question-card mb-4 p-4 border rounded">
+                                <h5 class="question-title mb-3">{{ field.label }}</h5>
+                                <div class="options">
+                                    {% for choice in field %}
+                                        <div class="form-check mb-2">
+                                            {{ choice.tag }}
+                                            <label class="form-check-label" for="{{ choice.id_for_label }}">
+                                                {{ choice.choice_label }}
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                                {% if field.errors %}
+                                    <div class="text-danger mt-2">
+                                        {% for error in field.errors %}
+                                            <small>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check"></i> Submit Test
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const radioButtons = document.querySelectorAll('input[type="radio"]');
+    const progressBar = document.getElementById('progressBar');
+    const totalQuestions = 10;
+    
+    function updateProgress() {
+        const answeredQuestions = new Set();
+        radioButtons.forEach(radio => {
+            if (radio.checked) {
+                answeredQuestions.add(radio.name);
+            }
+        });
+        
+        const progress = (answeredQuestions.size / totalQuestions) * 100;
+        progressBar.style.width = progress + '%';
+        progressBar.textContent = Math.round(progress) + '%';
+    }
+    
+    radioButtons.forEach(radio => {
+        radio.addEventListener('change', updateProgress);
+    });
+});
+</script>
+{% endblock %}

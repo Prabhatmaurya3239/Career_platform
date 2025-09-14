@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Career Planning Platform{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <h1 class="display-4 text-white mb-4">AI-Powered Career Guidance for Class 10 & 12 Students</h1>
+                <p class="lead text-white-75 mb-4">Discover your potential, explore career paths, and make informed decisions about your future with our comprehensive career planning platform.</p>
+                <div class="d-flex gap-3">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'student_dashboard' %}" class="btn btn-warning btn-lg">Get Started</a>
+                    {% else %}
+                        <a href="{% url 'signup' %}" class="btn btn-warning btn-lg">Get Started</a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdEygjdebAU90xD_tappI3l_n8_vJlOfpG6g&s" width= "1000px" class="img-fluid rounded shadow" alt="Career Guidance">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h2 class="display-5 mb-3">Our Features</h2>
+            <p class="lead text-muted">Everything you need to plan your career journey</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-brain fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Aptitude Test</h5>
+                    <p class="card-text">Take our comprehensive aptitude test to discover your strengths and interests across different subjects and skills.</p>
+                    <a href="{% url 'student_dashboard' %}" class="btn btn-primary">Take Test</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-route fa-3x text-success"></i>
+                    </div>
+                    <h5 class="card-title">Career Recommendation</h5>
+                    <p class="card-text">Get personalized career recommendations based on your aptitude test results and interests.</p>
+                    <a href="{% url 'student_dashboard' %}" class="btn btn-success">Explore Careers</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-university fa-3x text-info"></i>
+                    </div>
+                    <h5 class="card-title">College Finder</h5>
+                    <p class="card-text">Find the best colleges and universities based on your preferred location, stream, and career goals.</p>
+                    <a href="{% url 'college_finder' %}" class="btn btn-info">Find Colleges</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-users fa-3x text-warning"></i>
+                    </div>
+                    <h5 class="card-title">Parent Support</h5>
+                    <p class="card-text">Parents can track their child's progress and get guidance on how to support their career journey.</p>
+                    <a href="{% url 'parent_dashboard' %}" class="btn btn-warning">Parent Dashboard</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-chalkboard-teacher fa-3x text-danger"></i>
+                    </div>
+                    <h5 class="card-title">Workshops</h5>
+                    <p class="card-text">Join live workshops and webinars conducted by industry experts and career counselors.</p>
+                    <a href="{% url 'workshops' %}" class="btn btn-danger">View Workshops</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-robot fa-3x text-secondary"></i>
+                    </div>
+                    <h5 class="card-title">AI Chatbot</h5>
+                    <p class="card-text">Get instant answers to your career-related questions from our AI-powered career counselor.</p>
+                    <a href="{% url 'chatbot' %}" class="btn btn-secondary">Chat Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h3 class="display-6 text-primary">1000+</h3>
+                <p class="text-muted">Students Guided</p>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h3 class="display-6 text-success">50+</h3>
+                <p class="text-muted">Career Paths</p>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h3 class="display-6 text-info">200+</h3>
+                <p class="text-muted">Top Colleges</p>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h3 class="display-6 text-warning">95%</h3>
+                <p class="text-muted">Success Rate</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

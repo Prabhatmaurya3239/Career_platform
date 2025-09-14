@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block title %}Workshops{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4"><i class="fas fa-chalkboard-teacher"></i> Career Workshops</h1>
+            <p class="lead">Join our expert-led workshops to gain valuable insights into different career paths</p>
+        </div>
+    </div>
+
+    {% if workshops %}
+        <div class="row g-4">
+            {% for workshop in workshops %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-header bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Workshop</h6>
+                                <span class="badge bg-warning">Live</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ workshop.title }}</h5>
+                            <p class="card-text">{{ workshop.description|truncatewords:20 }}</p>
+                            <div class="workshop-details">
+                                <p class="mb-2">
+                                    <i class="fas fa-calendar text-primary"></i>
+                                    <strong>Date:</strong> {{ workshop.date_time|date:"M d, Y" }}
+                                </p>
+                                <p class="mb-2">
+                                    <i class="fas fa-clock text-success"></i>
+                                    <strong>Time:</strong> {{ workshop.date_time|time:"g:i A" }}
+                                </p>
+                                <p class="mb-3">
+                                    <i class="fas fa-user text-info"></i>
+                                    <strong>Instructor:</strong> {{ workshop.instructor }}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="{{ workshop.meeting_link }}" target="_blank" class="btn btn-success w-100">
+                                <i class="fas fa-video"></i> Join Workshop
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- Default workshops when no data in database -->
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm hover-card">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Workshop</h6>
+                            <span class="badge bg-warning">Live</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Career in Artificial Intelligence</h5>
+                        <p class="card-text">Explore the exciting world of AI and machine learning. Learn about career opportunities, required skills, and industry trends.</p>
+                        <div class="workshop-details">
+                            <p class="mb-2">
+                                <i class="fas fa-calendar text-primary"></i>
+                                <strong>Date:</strong> Tomorrow
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-clock text-success"></i>
+                                <strong>Time:</strong> 5:00 PM
+                            </p>
+                            <p class="mb-3">
+                                <i class="fas fa-user text-info"></i>
+                                <strong>Instructor:</strong> Dr. Priya Sharma
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://meet.google.com/sample-link" target="_blank" class="btn btn-success w-100">
+                            <i class="fas fa-video"></i> Join Workshop
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm hover-card">
+                    <div class="card-header bg-success text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Workshop</h6>
+                            <span class="badge bg-info">Upcoming</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Medical Career Guidance</h5>
+                        <p class="card-text">Complete guide to NEET preparation, medical colleges, and various specializations in the medical field.</p>
+                        <div class="workshop-details">
+                            <p class="mb-2">
+                                <i class="fas fa-calendar text-primary"></i>
+                                <strong>Date:</strong> This Weekend
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-clock text-success"></i>
+                                <strong>Time:</strong> 3:00 PM
+                            </p>
+                            <p class="mb-3">
+                                <i class="fas fa-user text-info"></i>
+                                <strong>Instructor:</strong> Dr. Amit Kumar
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://zoom.us/j/sample-meeting" target="_blank" class="btn btn-success w-100">
+                            <i class="fas fa-video"></i> Join Workshop
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm hover-card">
+                    <div class="card-header bg-warning text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Workshop</h6>
+                            <span class="badge bg-danger">Popular</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Engineering After 12th</h5>
+                        <p class="card-text">Everything about JEE preparation, engineering branches, placement opportunities, and top colleges.</p>
+                        <div class="workshop-details">
+                            <p class="mb-2">
+                                <i class="fas fa-calendar text-primary"></i>
+                                <strong>Date:</strong> Next Week
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-clock text-success"></i>
+                                <strong>Time:</strong> 6:00 PM
+                            </p>
+                            <p class="mb-3">
+                                <i class="fas fa-user text-info"></i>
+                                <strong>Instructor:</strong> Prof. Rajesh Gupta
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://teams.microsoft.com/sample-link" target="_blank" class="btn btn-success w-100">
+                            <i class="fas fa-video"></i> Join Workshop
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Workshop Benefits Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h4 class="text-center mb-4">Why Attend Our Workshops?</h4>
+                    <div class="row">
+                        <div class="col-md-3 text-center">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h6>Expert Guidance</h6>
+                            <p class="small">Learn from industry experts and experienced professionals</p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <i class="fas fa-certificate fa-3x text-success mb-3"></i>
+                            <h6>Certificates</h6>
+                            <p class="small">Get completion certificates for your portfolio</p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <i class="fas fa-comments fa-3x text-info mb-3"></i>
+                            <h6>Interactive Sessions</h6>
+                            <p class="small">Ask questions and get personalized advice</p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <i class="fas fa-network-wired fa-3x text-warning mb-3"></i>
+                            <h6>Networking</h6>
+                            <p class="small">Connect with like-minded peers and mentors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

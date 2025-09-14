@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Career Results{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Results Header -->
+            <div class="text-center mb-5">
+                <div class="result-icon mb-3">
+                    <i class="fas fa-trophy fa-4x text-warning"></i>
+                </div>
+                <h1 class="display-4">Your Career Results</h1>
+                <p class="lead text-muted">Based on your aptitude test performance</p>
+            </div>
+
+            <!-- Main Result Card -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-gradient-primary text-white text-center py-4">
+                    <h2 class="mb-0">
+                        <i class="fas fa-star"></i> 
+                        Recommended Career Path: {{ result.recommended_career }}
+                    </h2>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h4><i class="fas fa-info-circle text-info"></i> Why This Career?</h4>
+                            <p class="lead">{{ result.career_description }}</p>
+                        </div>
+                        <div class="col-lg-6">
+                            <h4><i class="fas fa-chart-bar text-success"></i> Your Strengths</h4>
+                            <div class="skill-bars">
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Mathematics</span>
+                                        <span>{{ result.math_score }}%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-primary" style="width: {{ result.math_score }}%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Logic & Reasoning</span>
+                                        <span>{{ result.logic_score }}%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" style="width: {{ result.logic_score }}%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Creativity</span>
+                                        <span>{{ result.creativity_score }}%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-warning" style="width: {{ result.creativity_score }}%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Science</span>
+                                        <span>{{ result.science_score }}%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-info" style="width: {{ result.science_score }}%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Commerce</span>
+                                        <span>{{ result.commerce_score }}%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-danger" style="width: {{ result.commerce_score }}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Roadmap -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="fas fa-road"></i> Your Career Roadmap</h4>
+                </div>
+                <div class="card-body">
+                    <div class="roadmap-content">
+                        {{ result.roadmap|linebreaks }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <a href="{% url 'college_finder' %}" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-university"></i><br>Find Colleges
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{% url 'workshops' %}" class="btn btn-warning btn-lg w-100">
+                            <i class="fas fa-calendar-alt"></i><br>Join Workshops
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{% url 'chatbot' %}" class="btn btn-info btn-lg w-100">
+                            <i class="fas fa-robot"></i><br>Ask AI Counselor
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <button onclick="window.print()" class="btn btn-secondary btn-lg w-100">
+                            <i class="fas fa-download"></i><br>Save Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+}
+
+.skill-bars .progress {
+    height: 20px;
+    margin-bottom: 5px;
+}
+
+@media print {
+    .navbar, footer, .btn {
+        display: none !important;
+    }
+}
+</style>
+{% endblock %}

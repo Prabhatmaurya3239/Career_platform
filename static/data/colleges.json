@@ -1,0 +1,162 @@
+[
+    {
+        "name": "Indian Institute of Technology Delhi",
+        "city": "Delhi",
+        "stream": "science",
+        "ranking": 1,
+        "description": "Premier engineering institute offering undergraduate and postgraduate programs in engineering, technology and sciences.",
+        "website": "https://home.iitd.ac.in/"
+    },
+    {
+        "name": "All India Institute of Medical Sciences",
+        "city": "Delhi",
+        "stream": "science",
+        "ranking": 2,
+        "description": "Autonomous public medical college and hospital offering MBBS, MD, MS and other medical programs.",
+        "website": "https://www.aiims.edu/"
+    },
+    {
+        "name": "St. Stephen's College",
+        "city": "Delhi",
+        "stream": "arts",
+        "ranking": 3,
+        "description": "Premier liberal arts college affiliated to University of Delhi, known for humanities and social sciences.",
+        "website": "https://www.ststephens.edu/"
+    },
+    {
+        "name": "Shri Ram College of Commerce",
+        "city": "Delhi",
+        "stream": "commerce",
+        "ranking": 4,
+        "description": "Top commerce college in India offering undergraduate and postgraduate programs in commerce and management.",
+        "website": "https://www.srcc.du.ac.in/"
+    },
+    {
+        "name": "Indian Institute of Technology Bombay",
+        "city": "Mumbai",
+        "stream": "science",
+        "ranking": 5,
+        "description": "Leading technical institute known for engineering, technology and research programs.",
+        "website": "https://www.iitb.ac.in/"
+    },
+    {
+        "name": "Xavier Institute of Management",
+        "city": "Mumbai",
+        "stream": "commerce",
+        "ranking": 6,
+        "description": "Premier business school offering MBA and other management programs.",
+        "website": "https://www.ximb.ac.in/"
+    },
+    {
+        "name": "Indian Institute of Science",
+        "city": "Bangalore",
+        "stream": "science",
+        "ranking": 7,
+        "description": "Premier institute for advanced scientific and technological research and education.",
+        "website": "https://www.iisc.ac.in/"
+    },
+    {
+        "name": "National Institute of Fashion Technology",
+        "city": "Delhi",
+        "stream": "arts",
+        "ranking": 8,
+        "description": "Premier institute for fashion design, technology and management education.",
+        "website": "https://www.nift.ac.in/"
+    },
+    {
+        "name": "Loyola College",
+        "city": "Chennai",
+        "stream": "arts",
+        "ranking": 9,
+        "description": "Autonomous Jesuit college offering undergraduate and postgraduate programs in arts and sciences.",
+        "website": "https://www.loyolacollege.edu/"
+    },
+    {
+        "name": "Symbiosis Institute of Business Management",
+        "city": "Pune",
+        "stream": "commerce",
+        "ranking": 10,
+        "description": "Leading business school offering MBA and other management programs.",
+        "website": "https://www.sibmpune.edu.in/"
+    },
+    {
+        "name": "Delhi School of Economics",
+        "city": "Delhi",
+        "stream": "commerce",
+        "ranking": 11,
+        "description": "Premier economics school offering BA, MA and PhD programs in economics.",
+        "website": "http://www.econdse.org/"
+    },
+    {
+        "name": "Jadavpur University",
+        "city": "Bangalore",
+        "stream": "science",
+        "ranking": 12,
+        "description": "Public research university known for engineering, arts, and science programs.",
+        "website": "http://www.jaduniv.edu.in/"
+    },
+    {
+        "name": "Film and Television Institute of India",
+        "city": "Pune",
+        "stream": "arts",
+        "ranking": 13,
+        "description": "Premier institute for film and television education and research.",
+        "website": "https://www.ftiindia.com/"
+    },
+    {
+        "name": "Indian Statistical Institute",
+        "city": "Bangalore",
+        "stream": "science",
+        "ranking": 14,
+        "description": "Premier institute for statistical research, education and training.",
+        "website": "https://www.isical.ac.in/"
+    },
+    {
+        "name": "Hindu College",
+        "city": "Delhi",
+        "stream": "arts",
+        "ranking": 15,
+        "description": "Constituent college of University of Delhi known for liberal arts education.",
+        "website": "https://www.hinducollege.ac.in/"
+    },
+    {
+        "name": "Christ University",
+        "city": "Bangalore",
+        "stream": "commerce",
+        "ranking": 16,
+        "description": "Private deemed university offering diverse programs in arts, science, commerce and management.",
+        "website": "https://christuniversity.in/"
+    },
+    {
+        "name": "Fergusson College",
+        "city": "Pune",
+        "stream": "arts",
+        "ranking": 17,
+        "description": "Historic college affiliated to University of Pune offering undergraduate and postgraduate programs.",
+        "website": "https://www.fergusson.edu/"
+    },
+    {
+        "name": "Presidency College",
+        "city": "Chennai",
+        "stream": "science",
+        "ranking": 18,
+        "description": "Government college known for undergraduate programs in arts and sciences.",
+        "website": "https://presidencychennai.ac.in/"
+    },
+    {
+        "name": "National Institute of Design",
+        "city": "Mumbai",
+        "stream": "arts",
+        "ranking": 19,
+        "description": "Premier design institute offering undergraduate and postgraduate programs in design.",
+        "website": "https://www.nid.edu/"
+    },
+    {
+        "name": "Institute of Company Secretaries of India",
+        "city": "Hyderabad",
+        "stream": "commerce",
+        "ranking": 20,
+        "description": "Professional institute for company secretaries and corporate governance.",
+        "website": "https://www.icsi.edu/"
+    }
+]
